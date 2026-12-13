@@ -1,5 +1,5 @@
 
-const API_URL = 'http://localhost:4000/api';
+const API_URL = 'https://royal-bites-adminpage-api.onrender.com/api';
 
 // ================================
 // CUSTOM MODAL AND NOTIFICATION
