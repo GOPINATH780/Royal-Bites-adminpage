@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> ♛ Royal Bites | Contacts</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #080808;
+    color: #F7F2E8;
+}
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    background: #111;
+    border-right: 1px solid #29230f;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 30px 20px;
+}
+
+.brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #D4AF37;
+    margin-bottom: 45px;
+}
+
+.nav-heading {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 15px;
+    letter-spacing: 1.5px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    margin-bottom: 8px;
+    color: #aaa;
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 6px;
+    text-align: left;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #29230f;
+    color: #D4AF37;
+}
+
+.main-content {
+    margin-left: 245px;
+    padding: 40px;
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: #999;
+    font-size: 17px;
+}
+
+.messages-card {
+    background: #111;
+    border: 1px solid #29230f;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.card-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #D4AF37;
+}
+
+.refresh-btn {
+    background: #D4AF37;
+    color: #080808;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.refresh-btn:hover {
+    background: #F1D889;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    text-align: left;
+    color: #D4AF37;
+    font-size: 14px;
+    padding: 18px 14px;
+    border-bottom: 1px solid #39301a;
+    white-space: nowrap;
+}
+
+td {
+    padding: 20px 14px;
+    border-bottom: 1px solid #292929;
+    color: #ddd;
+    font-size: 16px;
+    vertical-align: top;
+}
+
+.message-cell {
+    min-width: 250px;
+    max-width: 400px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 35px;
+    color: #999;
+    font-size: 17px;
+}
+
+.status-message {
+    margin-bottom: 18px;
+    font-size: 16px;
+    color: #e6c66b;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px;
+        padding: 25px 10px;
+    }
+
+    .brand {
+        font-size: 0;
+        margin-bottom: 35px;
+    }
+
+    .brand::first-letter {
+        font-size: 25px;
+    }
+
+    .nav-heading,
+    .nav-link span {
+        display: none;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 14px 5px;
+    }
+
+    .main-content {
+        margin-left: 70px;
+        padding: 25px 15px;
+    }
+
+    .messages-card {
+        padding: 15px;
+    }
+
+    .page-header h1 {
+        font-size: 29px;
+    }
+
+    .card-header h2 {
+        font-size: 21px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">♛ Royal Bites</div>
+
+        <nav>
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="messages.html" class="nav-link active">
+                <i class="fas fa-envelope"></i>
+                <span>Messages</span>
+            </a>
+
+            <button type="button" class="nav-link" id="adminLogout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="page-header">
+            <h1>Customer Messages</h1>
+            <p>View messages submitted by our customers.</p>
+        </div>
+
+        <section class="messages-card">
+
+            <div class="card-header">
+                <h2>Contact Messages</h2>
+
+                <button class="refresh-btn" id="refreshMessages">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+
+            <p class="status-message" id="statusMessage"></p>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>S.NO</th>
+                            <th>NAME</th>
+                            <th>MOBILE</th>
+                            <th>MESSAGE</th>
+                            <th>SUBMITTED DATE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="messagesTable">
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                Loading messages...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+        const API_URL = 'http://localhost:4000/api';
+
+        const token = sessionStorage.getItem('adminToken');
+
+        const messagesTable = document.getElementById('messagesTable');
+        const statusMessage = document.getElementById('statusMessage');
+
+
+        // Escape HTML
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            })[char]);
+        }
+
+
+        // Format date
+        function formatDate(date) {
+            if (!date) return 'N/A';
+
+            const parsedDate = new Date(date);
+
+            if (Number.isNaN(parsedDate.getTime())) return 'N/A';
+
+            return parsedDate.toLocaleString('en-IN');
+        }
+
+
+        // Fetch messages
+        async function loadMessages() {
+
+            if (!token) {
+                window.location.href = 'admin-login.html';
+                return;
+            }
+
+            messagesTable.innerHTML = `
+                <tr>
+                    <td colspan="5" class="empty-message">
+                        Loading messages...
+                    </td>
+                </tr>
+            `;
+
+            statusMessage.textContent = '';
+
+            try {
+
+                const response = await fetch(`${API_URL}/admin/messages`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.status === 401 || response.status === 403) {
+                    sessionStorage.removeItem('adminToken');
+                    window.location.href = 'admin-login.html';
+                    return;
+                }
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || 'Unable to fetch messages.');
+                }
+
+                const messages = data.messages || [];
+
+                if (messages.length === 0) {
+                    messagesTable.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                No contact messages found.
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                messagesTable.innerHTML = messages.map((message, index) => `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${escapeHTML(message.name)}</td>
+                        <td>${escapeHTML(message.mobile)}</td>
+                        <td class="message-cell">${escapeHTML(message.message)}</td>
+                        <td>${escapeHTML(formatDate(message.submittedAt || message.createdAt))}</td>
+                    </tr>
+                `).join('');
+
+                statusMessage.textContent = `Total Messages: ${messages.length}`;
+
+            } catch (error) {
+
+                console.error('Messages Error:', error);
+
+                messagesTable.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            ${escapeHTML(error.message)}
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+
+        // Refresh
+        document.getElementById('refreshMessages')
+            .addEventListener('click', loadMessages);
+
+
+        // Logout
+        document.getElementById('adminLogout')
+            .addEventListener('click', () => {
+                sessionStorage.removeItem('adminToken');
+                window.location.href = 'admin-login.html';
+            });
+
+
+        // Initial load
+        loadMessages();
+
+    </script>
+
+</body>
+</html>
+

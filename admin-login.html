@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>♛ Royal Bites | Admin Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <h1>♛ Royal Bites</h1>
+
+            <span class="admin-label">ADMIN PORTAL</span>
+
+            <p class="login-description">
+            Sign in
+            </p>
+
+            <form id="adminLoginForm" autocomplete="off">
+
+                <!-- Hidden fields to discourage unwanted autofill -->
+                <input type="text"
+                    name="username"
+                    autocomplete="username"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    style="position:absolute;left:-9999px;">
+
+                <input type="password"
+                    name="password"
+                    autocomplete="current-password"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    style="position:absolute;left:-9999px;">
+
+                <div class="input-group">
+
+                    <label for="adminEmail">Admin Email</label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fas fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="adminEmail"
+                            name="admin_login_email"
+                            placeholder="Enter admin email"
+                            autocomplete="off"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="adminPassword">Password</label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fas fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="adminPassword"
+                            name="admin_login_password"
+                            placeholder="Enter your password"
+                            autocomplete="new-password"
+                            required>
+
+                        <i class="fas fa-eye toggle-password"
+                            id="togglePassword"></i>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" id="loginButton">
+                    Sign In <i class="fas fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <div id="loginMessage"></div>
+        </div>
+
+        <p class="footer-text">
+            © 2026 Royal Bites. Admin Access Only.
+        </p>
+
+    </div>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>

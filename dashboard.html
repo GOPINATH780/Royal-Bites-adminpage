@@ -1,0 +1,775 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> ♛ Royal Bites | Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #080808;
+            --sidebar: #111;
+            --card: #151515;
+            --gold: #D4AF37;
+            --gold-light: #F1D889;
+            --white: #F7F2E8;
+            --muted: #aaa;
+            --border: rgba(212,175,55,0.2);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--white);
+            min-height: 100vh;
+            font-size: 16px;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .admin-sidebar {
+            width: 245px;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            background: rgba(212,175,55,0.1);
+            font-size: 20px;
+        }
+
+        .sidebar-brand h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-light);
+            font-size: 23px;
+        }
+
+        .sidebar-brand span {
+            display: block;
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-top: 4px;
+        }
+
+        .sidebar-nav {
+            margin-top: 35px;
+        }
+
+        .nav-heading {
+            color: #777;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin: 0 10px 12px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            width: 100%;
+            padding: 14px 12px;
+            margin-bottom: 8px;
+            color: #aaa;
+            background: transparent;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 16px;
+            text-align: left;
+            transition: 0.25s;
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-link.active,
+        .nav-link:hover {
+            color: var(--gold-light);
+            background: rgba(212,175,55,0.12);
+        }
+
+        .logout-link {
+            margin-top: 20px;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: #888;
+            font-size: 13px;
+        }
+
+        .sidebar-footer i {
+            color: var(--gold);
+            margin-right: 7px;
+        }
+
+        /* Main Content */
+
+        .admin-main {
+            flex: 1;
+            min-width: 0;
+            padding: 32px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        .admin-header h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-light);
+            font-size: 34px;
+        }
+
+        .admin-header p {
+            color: var(--muted);
+            font-size: 15px;
+            margin-top: 7px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-avatar {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+            background: rgba(212,175,55,0.12);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold);
+            font-size: 18px;
+        }
+
+        .admin-profile strong {
+            display: block;
+            font-size: 15px;
+        }
+
+        .admin-profile span {
+            display: block;
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* Statistics */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.25s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .stat-card h2 {
+            color: var(--gold-light);
+            font-size: 34px;
+            margin-top: 12px;
+        }
+
+        .stat-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 12px;
+            background: rgba(212,175,55,0.12);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold);
+            font-size: 24px;
+        }
+
+        /* Orders */
+
+        .orders-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .orders-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .orders-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+        }
+
+        .orders-heading p {
+            color: var(--muted);
+            font-size: 15px;
+            margin-top: 6px;
+        }
+
+        .refresh-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 17px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .refresh-btn:hover {
+            background: var(--gold);
+            color: #080808;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            min-width: 1250px;
+            border-collapse: collapse;
+        }
+
+        .admin-table th {
+            text-align: left;
+            padding: 18px 15px;
+            color: var(--gold);
+            font-size: 15px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .admin-table td {
+            padding: 19px 15px;
+            color: #ddd;
+            font-size: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            vertical-align: middle;
+            line-height: 1.6;
+        }
+
+        .admin-table tbody tr:hover {
+            background: rgba(212,175,55,0.04);
+        }
+
+        .admin-table td:nth-child(3) {
+            min-width: 230px;
+            max-width: 320px;
+            white-space: normal;
+        }
+
+        .admin-table td:nth-child(4) {
+            min-width: 180px;
+        }
+
+        .order-food-item {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .order-food-item span {
+            color: var(--gold);
+            margin-left: 5px;
+        }
+
+        .empty-table {
+            text-align: center;
+            color: #888 !important;
+            padding: 35px !important;
+            font-size: 16px !important;
+        }
+
+        .admin-footer {
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        /* Delivery Button */
+
+        .deliver-btn {
+            background: #D4AF37;
+            color: #080808;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: 0.25s;
+        }
+
+        .deliver-btn:hover {
+            background: #F1D889;
+        }
+
+        .deliver-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .delivered-label {
+            color: #4ade80;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* Custom Notification */
+
+        .custom-notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 10000;
+
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            min-width: 280px;
+            max-width: 380px;
+            padding: 16px 20px;
+
+            background: #151515;
+            color: #F7F2E8;
+            border: 1px solid rgba(212,175,55,0.3);
+            border-left: 4px solid #D4AF37;
+            border-radius: 9px;
+
+            box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(30px);
+            transition: all 0.3s ease;
+        }
+
+        .custom-notification.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .custom-notification i {
+            color: #D4AF37;
+            font-size: 21px;
+        }
+
+        .custom-notification span {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 900px) {
+            .admin-sidebar {
+                width: 200px;
+            }
+
+            .admin-main {
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .admin-layout {
+                flex-direction: column;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 18px;
+            }
+
+            .sidebar-brand {
+                padding-bottom: 15px;
+            }
+
+            .sidebar-nav {
+                display: flex;
+                gap: 7px;
+                margin-top: 15px;
+                flex-wrap: wrap;
+            }
+
+            .nav-heading,
+            .sidebar-footer {
+                display: none;
+            }
+
+            .nav-link {
+                width: auto;
+                padding: 11px;
+                margin: 0;
+            }
+
+            .nav-link span {
+                display: none;
+            }
+
+            .logout-link {
+                margin-top: 0;
+            }
+
+            .admin-main {
+                padding: 20px 14px;
+            }
+
+            .admin-header h1 {
+                font-size: 27px;
+            }
+
+            .admin-header p {
+                font-size: 13px;
+            }
+
+            .admin-profile > div:last-child {
+                display: none;
+            }
+
+            .stats-grid {
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 17px 12px;
+            }
+
+            .stat-card p {
+                font-size: 14px;
+            }
+
+            .stat-card h2 {
+                font-size: 25px;
+            }
+
+            .stat-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .orders-card {
+                padding: 16px 12px;
+            }
+
+            .orders-heading h2 {
+                font-size: 21px;
+            }
+
+            .orders-heading p {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .custom-notification {
+                left: 15px;
+                right: 15px;
+                top: 15px;
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-brand">
+                <div>
+                    <h2> ♛ Royal Bites</h2>
+                    <span>ADMIN PANEL</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <p class="nav-heading">MAIN MENU</p>
+
+                <a href="dashboard.html" class="nav-link active">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="messages.html" class="nav-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                </a>
+
+                <button type="button" class="nav-link logout-link" id="adminLogout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <i class="fas fa-shield-alt"></i>
+                Secure Admin Access
+            </div>
+
+        </aside>
+
+
+        <!-- Main Dashboard -->
+        <main class="admin-main" id="dashboard">
+
+            <header class="admin-header">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Manage Royal Bites orders, earnings and customer messages.</p>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <span>Super Admin</span>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div>
+                        <p>Total Orders</p>
+                        <h2 id="totalOrders">0</h2>
+                    </div>
+
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <p>Total Earnings</p>
+                        <h2 id="totalRevenue">₹0</h2>
+                    </div>
+
+                    <div class="stat-icon">
+                        <i class="fas fa-indian-rupee-sign"></i>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- Order Management -->
+            <section class="orders-card" id="orders">
+
+                <div class="orders-heading">
+
+                    <div>
+                        <h2>Order Management</h2>
+                        <p>View orders and update delivery status.</p>
+                    </div>
+
+                    <button type="button" class="refresh-btn" id="refreshOrders">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Delivery Address</th>
+                                <th>Ordered Items</th>
+                                <th>Order Date</th>
+                                <th>Total Amount</th>
+                                <th>Payment Status</th>
+                                <th>Delivery Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ordersTable">
+                            <tr>
+                                <td colspan="9" class="empty-table">
+                                    Orders will appear here.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <footer class="admin-footer">
+                © 2026 Royal Bites. All Rights Reserved.
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- Custom Notification -->
+    <div class="custom-notification" id="customNotification">
+        <i class="fas fa-check-circle" id="notificationIcon"></i>
+        <span id="notificationText"></span>
+    </div>
+
+
+    <!-- Existing Admin JavaScript -->
+    <script src="admin.js"></script>
+
+    <!-- Custom Alert Replacement -->
+    <script>
+
+        const notification = document.getElementById('customNotification');
+        const notificationText = document.getElementById('notificationText');
+        const notificationIcon = document.getElementById('notificationIcon');
+
+        let notificationTimer;
+
+        window.alert = function(message) {
+
+            notificationText.textContent = String(message);
+
+            const isError =
+                /error|failed|invalid|unable|cannot|already/i.test(String(message));
+
+            notificationIcon.className = isError
+                ? 'fas fa-exclamation-circle'
+                : 'fas fa-check-circle';
+
+            notification.style.borderLeftColor = isError
+                ? '#ff6b6b'
+                : '#D4AF37';
+
+            notificationIcon.style.color = isError
+                ? '#ff6b6b'
+                : '#D4AF37';
+
+            notification.classList.add('show');
+
+            clearTimeout(notificationTimer);
+
+            notificationTimer = setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+
+        };
+
+    </script>
+
+</body>
+</html>

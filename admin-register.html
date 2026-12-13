@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>♛ Royal Bites | Admin Register</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #080808;
+            color: #F7F2E8;
+            font-family: 'DM Sans', sans-serif;
+            padding: 20px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 430px;
+            background: #111;
+            border: 1px solid #39301a;
+            border-radius: 12px;
+            padding: 35px;
+        }
+
+        .brand {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            color: #D4AF37;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #ddd;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #393939;
+            border-radius: 6px;
+            background: #080808;
+            color: white;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #D4AF37;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            background: #D4AF37;
+            color: #080808;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #F1D889;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #999;
+        }
+
+        .login-link a {
+            color: #D4AF37;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <h1 class="brand">♛ Royal Bites</h1>
+
+        <p class="subtitle">Create your administrator account</p>
+
+        <form id="registerForm" autocomplete="off">
+
+            <!-- Hidden decoy fields to discourage browser autofill -->
+            <input type="text"
+                   name="username"
+                   autocomplete="username"
+                   tabindex="-1"
+                   aria-hidden="true"
+                   style="position:absolute;left:-9999px;">
+
+            <input type="password"
+                   name="password"
+                   autocomplete="current-password"
+                   tabindex="-1"
+                   aria-hidden="true"
+                   style="position:absolute;left:-9999px;">
+
+            <div class="form-group">
+                <label for="name">Admin Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="new_admin_name"
+                    placeholder="Enter admin name"
+                    autocomplete="off"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="new_admin_email"
+                    placeholder="Enter email address"
+                    autocomplete="off"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="new_admin_password"
+                    placeholder="Minimum 8 characters"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirm_admin_password"
+                    placeholder="Confirm your password"
+                    autocomplete="new-password"
+                    required>
+            </div>
+
+            <button type="submit" id="registerBtn">
+                Create Admin Account
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="admin-login.html">Login</a>
+        </div>
+
+    </div>
+
+    <script>
+
+        const API_URL = 'http://localhost:4000/api';
+
+        const registerForm = document.getElementById('registerForm');
+        const registerBtn = document.getElementById('registerBtn');
+        const message = document.getElementById('message');
+
+        registerForm.addEventListener('submit', async (e) => {
+
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                message.style.color = '#ff6b6b';
+                message.textContent = 'Passwords do not match.';
+                return;
+            }
+
+            registerBtn.disabled = true;
+            registerBtn.textContent = 'Registering...';
+            message.textContent = '';
+
+            try {
+
+                const response = await fetch(`${API_URL}/admin/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        password,
+                        confirmPassword
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || 'Registration failed.');
+                }
+
+                message.style.color = '#7CDA91';
+                message.textContent = 'Admin registered successfully! Redirecting to login...';
+
+                registerForm.reset();
+
+                setTimeout(() => {
+                    window.location.href = 'admin-login.html';
+                }, 1500);
+
+            } catch (error) {
+
+                message.style.color = '#ff6b6b';
+                message.textContent = error.message;
+
+            } finally {
+
+                registerBtn.disabled = false;
+                registerBtn.textContent = 'Create Admin Account';
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
